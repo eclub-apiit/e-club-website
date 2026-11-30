@@ -6,10 +6,26 @@ import PartnersTicker from './PartnersTicker';
 
 // All targets use Sri Lanka time (UTC+05:30) so visitors see the same schedule.
 const MILESTONES = [
-  { label: 'WORKSHOPS IN', target: new Date('2026-12-02T08:30:00+05:30') },
-  { label: 'PRELIMINARY ROUND IN', target: new Date('2027-01-07T00:00:00+05:30') },
-  { label: 'SEMI-FINALE IN', target: new Date('2027-01-14T00:00:00+05:30') },
-  { label: 'GRAND FINALE AND AWARD CEREMONY IN', target: new Date('2027-01-26T00:00:00+05:30') },
+  {
+    label: 'WORKSHOPS IN',
+    heroLabel: 'Until Workshop!',
+    target: new Date('2026-12-02T08:30:00+05:30'),
+  },
+  {
+    label: 'PRELIMINARY ROUND IN',
+    heroLabel: 'Until Preliminary Round!',
+    target: new Date('2027-01-07T00:00:00+05:30'),
+  },
+  {
+    label: 'SEMI-FINALE IN',
+    heroLabel: 'Until Semi-Finale!',
+    target: new Date('2027-01-14T00:00:00+05:30'),
+  },
+  {
+    label: 'GRAND FINALE AND AWARD CEREMONY IN',
+    heroLabel: 'Until Grand Finale and Award Ceremony!',
+    target: new Date('2027-01-26T00:00:00+05:30'),
+  },
 ];
 
 function getActiveMilestone(now) {
@@ -229,13 +245,13 @@ export default function SandboxHero() {
                         </React.Fragment>
                       ))}
                     </div>
-                    <p className="text-lg md:text-xl text-slate-400 text-center mt-6 leading-relaxed">
-                      Until Workshop!
+                    <p className={`text-lg md:text-xl text-slate-400 text-center mt-6 leading-relaxed transition-all duration-200 ${labelVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'}`}>
+                      {activeMilestone?.heroLabel ?? 'Until Workshop!'}
                     </p>
                   </>
                 ) : (
                   <p className="text-2xl md:text-3xl font-bold text-white text-center mt-6 leading-relaxed">
-                    Registrations are now closed!
+                    SANDBOX 3.0 HAS CONCLUDED
                   </p>
                 )}
               </ScrollReveal>
