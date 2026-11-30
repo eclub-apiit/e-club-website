@@ -6,8 +6,7 @@ import PartnersTicker from './PartnersTicker';
 
 // All targets use Sri Lanka time (UTC+05:30) so visitors see the same schedule.
 const MILESTONES = [
-  { label: 'REGISTRATIONS CLOSE IN', target: new Date('2026-11-30T23:59:59+05:30') },
-  { label: 'WORKSHOPS IN', target: new Date('2026-12-02T00:00:00+05:30') },
+  { label: 'WORKSHOPS IN', target: new Date('2026-12-08T08:30:00+05:30') },
   { label: 'PRELIMINARY ROUND IN', target: new Date('2027-01-07T00:00:00+05:30') },
   { label: 'SEMI-FINALE IN', target: new Date('2027-01-14T00:00:00+05:30') },
   { label: 'GRAND FINALE AND AWARD CEREMONY IN', target: new Date('2027-01-26T00:00:00+05:30') },
@@ -231,7 +230,7 @@ export default function SandboxHero() {
                       ))}
                     </div>
                     <p className="text-lg md:text-xl text-slate-400 text-center mt-6 leading-relaxed">
-                      Until Registrations Close!
+                      Until Workshop!
                     </p>
                   </>
                 ) : (

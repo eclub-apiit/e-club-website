@@ -11,7 +11,7 @@ const SPONSORS_DATA = {
     { name: 'ACCA', img: '/sandbox/assets/acca-logo.png' },
     { name: 'Keells', img: '/sandbox/assets/keells-logo.png' },
   ],
-  'Well Wishes': [
+  'Well Wishers': [
     { name: 'Protrans Logistics', img: '/sandbox/assets/protrans-logo.png' },
   ],
   'Host & Organiser': [
