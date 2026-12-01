@@ -315,8 +315,8 @@ export default function Home() {
             </Reveal>
             <Reveal direction="up" delay={0.3}>
               <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
-                <Button as="a" href="#registrations" variant="primary" size="lg">
-                  Register for an event
+                <Button as={Link} to="/events" variant="primary" size="lg">
+                  Explore Events
                 </Button>
                 <Button as={Link} to="/about" variant="secondary" size="lg">
                   About Us
