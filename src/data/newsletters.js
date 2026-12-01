@@ -7,6 +7,14 @@ const PULSE_DIR = "/Innovator's Digest Editions/Monthly Newsletters";
 
 export const innovatorsDigest = [
   {
+    volume: 4,
+    title: "Innovator's Digest",
+    date: "November 2026",
+    cover: "/newsletters/digest-04.jpg",
+    file: "https://heyzine.com/flip-book/23310663a1.html",
+    isFlipbook: true,
+  },
+  {
     volume: 3,
     title: "Innovator's Digest",
     date: "January 2026",

@@ -1,4 +1,4 @@
-import { Download, Calendar, ArrowUpRight } from "lucide-react";
+import { Download, Calendar, ArrowUpRight, BookOpen } from "lucide-react";
 
 import Container from "../components/ui/Container";
 import Reveal, { RevealGroup, RevealItem } from "../components/ui/Reveal";
@@ -62,13 +62,23 @@ export default function Newsletter() {
 
             <Reveal direction="up" delay={0.3}>
               <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Button as="a" href={latest.file} download variant="primary" size="lg" icon={false}>
-                  <Download className="h-4 w-4" />
-                  Download PDF
-                </Button>
-                <Button as="a" href={latest.file} target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">
-                  Read Online
-                </Button>
+                {latest.isFlipbook ? (
+                  <Button as="a" href={latest.file} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" icon={false}>
+                    <BookOpen className="h-4 w-4" />
+                    Read Digital Edition
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Button>
+                ) : (
+                  <>
+                    <Button as="a" href={latest.file} download variant="primary" size="lg" icon={false}>
+                      <Download className="h-4 w-4" />
+                      Download PDF
+                    </Button>
+                    <Button as="a" href={latest.file} target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">
+                      Read Online
+                    </Button>
+                  </>
+                )}
               </div>
             </Reveal>
           </div>
@@ -77,11 +87,34 @@ export default function Newsletter() {
             <TiltCard className="relative mx-auto h-[460px] w-full max-w-xs">
               <Card glass className="h-full overflow-hidden p-3">
                 <a href={latest.file} target="_blank" rel="noopener noreferrer" className="block h-full w-full">
-                  <img
-                    src={latest.cover}
-                    alt={`Cover of ${latest.title}, Volume ${latest.volume}`}
-                    className="h-full w-full rounded-2xl object-cover"
-                  />
+                  {latest.cover ? (
+                    <img
+                      src={latest.cover}
+                      alt={`Cover of ${latest.title}, Volume ${latest.volume}`}
+                      className="h-full w-full rounded-2xl object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-gold/25 bg-gradient-to-br from-[#0d3b32] via-[#061f1b] to-[#041210] p-7 text-white">
+                      <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light">
+                        <span>APIIT E-Club</span>
+                        <span>Vol. 0{latest.volume}</span>
+                      </div>
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.2em] text-white/60">{latest.date}</p>
+                        <h2 className="mt-3 text-3xl font-bold leading-tight text-white">
+                          Innovator&apos;s
+                          <span className="block text-gold-light">Digest</span>
+                        </h2>
+                        <p className="mt-3 text-xs leading-relaxed text-white/75">
+                          Entrepreneur stories, global articles, club highlights, and interactive games.
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-between border-t border-white/15 pt-4 text-xs font-medium text-gold-light">
+                        <span>Digital Flipbook</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </div>
+                    </div>
+                  )}
                 </a>
               </Card>
             </TiltCard>
@@ -97,18 +130,34 @@ export default function Newsletter() {
             description="Our flagship publication - exclusive entrepreneur interviews, club chronicles, and student-crafted stories."
           />
 
-          <RevealGroup className="mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-3" stagger={0.1}>
+          <RevealGroup className="mx-auto mt-16 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-4" stagger={0.1}>
             {innovatorsDigest.map((issue) => (
               <RevealItem key={issue.volume}>
                 <Card className="group h-full overflow-hidden p-0">
                   <a href={issue.file} target="_blank" rel="noopener noreferrer" className="block">
                     <div className="relative aspect-[3/4] overflow-hidden">
-                      <img
-                        src={issue.cover}
-                        alt={`Cover of ${issue.title}, Volume ${issue.volume}`}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
-                      />
-                      <Badge tone="gold" className="absolute left-4 top-4">
+                      {issue.cover ? (
+                        <img
+                          src={issue.cover}
+                          alt={`Cover of ${issue.title}, Volume ${issue.volume}`}
+                          className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#0d3b32] via-[#061f1b] to-[#041210] p-6 text-white transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
+                          <span className="self-end text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light">
+                            APIIT E-Club
+                          </span>
+                          <div>
+                            <h3 className="text-2xl font-bold leading-tight text-white">
+                              Innovator&apos;s
+                              <span className="block text-gold-light">Digest</span>
+                            </h3>
+                            <p className="mt-2 text-xs text-white/70">Digital Flipbook Edition</p>
+                          </div>
+                          <span className="text-[11px] font-medium text-gold-light/90">{issue.date}</span>
+                        </div>
+                      )}
+                      <Badge tone="gold" className="absolute left-4 top-4 !bg-[#0b1f1c]/90 !text-[#f4d06f] !border-[#f4d06f]/40 shadow-md backdrop-blur-md">
                         Volume {issue.volume}
                       </Badge>
                     </div>
@@ -118,18 +167,35 @@ export default function Newsletter() {
                       <Calendar className="h-3.5 w-3.5" />
                       {issue.date}
                     </div>
-                    <Button
-                      as="a"
-                      href={issue.file}
-                      download
-                      variant="outline"
-                      size="md"
-                      icon={false}
-                      className="mt-4 w-full justify-center"
-                    >
-                      <Download className="h-4 w-4" />
-                      Download PDF
-                    </Button>
+                    {issue.isFlipbook ? (
+                      <Button
+                        as="a"
+                        href={issue.file}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="outline"
+                        size="md"
+                        icon={false}
+                        className="mt-4 w-full justify-center"
+                      >
+                        <BookOpen className="h-4 w-4" />
+                        Read Online
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Button>
+                    ) : (
+                      <Button
+                        as="a"
+                        href={issue.file}
+                        download
+                        variant="outline"
+                        size="md"
+                        icon={false}
+                        className="mt-4 w-full justify-center"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download PDF
+                      </Button>
+                    )}
                   </div>
                 </Card>
               </RevealItem>
@@ -157,7 +223,7 @@ export default function Newsletter() {
                         alt={`Cover of Entrepreneurial Pulse Issue ${issue.issue}: ${issue.title}`}
                         className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                       />
-                      <Badge tone="teal" className="absolute left-4 top-4">
+                      <Badge tone="teal" className="absolute left-4 top-4 !bg-[#0b1f1c]/90 !text-white !border-white/25 shadow-md backdrop-blur-md">
                         Issue {issue.issue}
                       </Badge>
                     </div>

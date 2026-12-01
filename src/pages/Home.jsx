@@ -23,11 +23,16 @@ const SANDBOX_DEADLINE = new Date(sandbox.deadline);
 
 function SandboxCountdown() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [closed, setClosed] = useState(() => Date.now() >= SANDBOX_DEADLINE.getTime());
 
   useEffect(() => {
     const tick = () => {
       const diff = SANDBOX_DEADLINE.getTime() - Date.now();
-      if (diff <= 0) return;
+      if (diff <= 0) {
+        setClosed(true);
+        return;
+      }
+      setClosed(false);
       setTimeLeft({
         days: Math.floor(diff / 86400000),
         hours: Math.floor((diff / 3600000) % 24),
@@ -39,6 +44,14 @@ function SandboxCountdown() {
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
+
+  if (closed) {
+    return (
+      <p className="mt-6 text-lg font-semibold text-[#e0779f]">
+        Registrations are now closed!
+      </p>
+    );
+  }
 
   const units = [
     { label: "Days", value: timeLeft.days },

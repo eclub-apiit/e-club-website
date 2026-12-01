@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowDown, Menu, X, CalendarDays, Plus, Minus } from 'lucide-react';
-import { summit, summitDate, agendaTime, getRegistrationUrl, downloadCalendar } from './event';
+import { ArrowUpRight, ArrowDown, Menu, X, Plus, Minus } from 'lucide-react';
+import { summit, summitDate, agendaTime } from './event';
 import Speakers from './Speakers';
 import MagazineAccess from './MagazineAccess';
 import './summit.css';
@@ -19,10 +19,6 @@ function BrandMarks(){
     <div className="si-brand si-brand-apiit"><img src={summit.assets.apiit} width="272" height="145" alt="APIIT — Inspire love for learning"/></div>
     <div className="si-brand si-brand-gew"><img src={summit.assets.gew} width="768" height="284" alt="Global Entrepreneurship Week Sri Lanka"/></div>
   </div>;
-}
-function Register({children='Register your interest',className=''}) {
-  const url=getRegistrationUrl();
-  return <a data-summit-register className={`si-button ${className}`} href={url||'#registration'} {...(url?{target:'_blank',rel:'noopener noreferrer'}:{})}>{children}<ArrowUpRight size={17}/></a>;
 }
 function RoomFallback(){return <svg className="si-fallback" viewBox="0 0 900 650" aria-hidden="true"><defs><linearGradient id="si-floor"><stop stopColor="#263a40"/><stop offset="1" stopColor="#0e1c23"/></linearGradient></defs><path d="M80 420 430 210 830 390 470 610Z" fill="url(#si-floor)" stroke="#4f7475"/><path d="M80 420V180L430 30V210Z" fill="#344447"/><path d="M430 30 830 210V390L430 210Z" fill="#202f35"/><path d="m480 100 280 128v105L480 210Z" fill="#082a33" stroke="#5fc8bb"/><text x="530" y="185" fill="#7ce0ca" transform="rotate(24 530 185)" fontSize="23" fontFamily="sans-serif">CONVERGENCE</text>{Array.from({length:5},(_,r)=>Array.from({length:7},(_,c)=><g key={`${r}-${c}`} transform={`translate(${180+c*55+r*28} ${375+r*31-c*17})`}><path d="M0 0V-30L24-42 42-32V0L20 12Z" fill="#2b6267" stroke="#588188"/><path d="M0 0v16m42-16v16" stroke="#7b9190"/></g>))}</svg>;}
 function Journey({onArrivalExit}){
@@ -58,8 +54,8 @@ function Journey({onArrivalExit}){
           <img className="si-hero-wordmark" src={summit.assets.logo} alt="The Convergence Summit 2026" width="1817" height="448"/>
           <h1><span className="si-visually-hidden">The Convergence Summit 2026 — </span>Where Ideas<br/><em>Inspire Action.</em></h1>
           <p className="si-lede">One room. Different perspectives.<br/>A shared ambition to create what comes next.</p>
-          <div className="si-event-line"><span>26 November 2026</span><span>{summit.venue}</span></div>
-          <div className="si-actions"><Register className="si-hero-register">Register Now</Register><button className="si-text-button" onClick={()=>go(1)}>Enter the room <ArrowDown size={16}/></button></div>
+          <div className="si-event-line"><span>26 November 2026 · Concluded</span><span>{summit.venue}</span></div>
+          <div className="si-actions"><a className="si-button si-hero-register" href="#digital-magazine">Read Innovator’s Digest<ArrowUpRight size={17}/></a><button className="si-text-button" onClick={()=>go(1)}>Enter the room <ArrowDown size={16}/></button></div>
         </article>
         <article {...visible(1)}>
           <p className="si-eyebrow">02 / Panel Discussion</p><h2>Take a seat.<br/><em>Shift your perspective.</em></h2>
@@ -87,9 +83,9 @@ function Journey({onArrivalExit}){
           <a className="si-inline-link" href="#programme">Follow the day <ArrowUpRight size={16}/></a>
         </article>
         <article {...visible(5)}>
-          <p className="si-eyebrow">06 / Your invitation</p><h2>The room is ready<br/><em>for your perspective.</em></h2>
-          <p className="si-lede">Students. Aspiring entrepreneurs. Innovators. Professionals. Different starting points, one place to connect.</p>
-          <p className="si-invitation-theme">Entrepreneurship thrives here.</p><Register>Join the convergence</Register>
+          <p className="si-eyebrow">06 / Thank you for joining us</p><h2>The room came together<br/><em>for what’s next.</em></h2>
+          <p className="si-lede">Students, aspiring entrepreneurs, innovators, and professionals came together to exchange perspectives and spark new action.</p>
+          <p className="si-invitation-theme">Entrepreneurship thrives here.</p><a className="si-button" href="#digital-magazine">Explore Innovator’s Digest<ArrowUpRight size={17}/></a>
         </article>
       </div>
       <span className="si-model-note" hidden={active===2}>{active===0||active===1||active===5?'A space for possibility':active===2?'Every conversation starts somewhere':active===3?'Innovator’s Digest / Volume 4':'Ideas become decisions'}</span>
@@ -108,46 +104,21 @@ function Programme(){
   </section>;
 }
 export default function SummitPage(){
-  const [menu,setMenu]=useState(false),[showNavWordmark,setShowNavWordmark]=useState(false),[hideNavRegistration,setHideNavRegistration]=useState(true);const menuButton=useRef(null),site=useRef(null);
+  const [menu,setMenu]=useState(false),[showNavWordmark,setShowNavWordmark]=useState(false);const menuButton=useRef(null),site=useRef(null);
   useEffect(()=>{document.documentElement.classList.add('si-document');return()=>{document.documentElement.classList.remove('si-document');};},[]);
-  useEffect(()=>{
-    const root=site.current,main=root.querySelector('main');
-    const actions=[...main.querySelectorAll('[data-summit-register]')];
-    let frame=0,disposed=false;
-    const update=()=>{
-      frame=0;if(disposed||!root.isConnected)return;
-      const headerBottom=root.querySelector('.si-header').getBoundingClientRect().bottom;
-      const inlineVisible=actions.some(action=>{
-        const panel=action.closest('.si-story-panel');
-        if(action.closest('[inert]'))return false;
-        if(panel){if(!panel.classList.contains('is-active')&&!panel.closest('.si-reduced'))return false;}
-        else if(getComputedStyle(action).visibility!=='visible')return false;
-        const rect=action.getBoundingClientRect();
-        const visibleHeight=Math.min(rect.bottom,innerHeight)-Math.max(rect.top,headerBottom+8);
-        return rect.width>0&&rect.right>0&&rect.left<innerWidth&&visibleHeight>=Math.min(20,rect.height*.4);
-      });
-      setHideNavRegistration(inlineVisible);
-    };
-    const request=()=>{if(!disposed&&!frame)frame=requestAnimationFrame(update);};
-    const observer=new MutationObserver(request);
-    observer.observe(main,{subtree:true,attributes:true,attributeFilter:['class','inert']});
-    addEventListener('scroll',request,{passive:true});addEventListener('resize',request);
-    document.fonts.ready.then(request);update();
-    return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();removeEventListener('scroll',request);removeEventListener('resize',request);};
-  },[]);
   useEffect(()=>{if(!menu)return;const escape=e=>{if(e.key==='Escape'){setMenu(false);menuButton.current?.focus();}};window.addEventListener('keydown',escape);return()=>window.removeEventListener('keydown',escape);},[menu]);
   return <div ref={site} className="si-site">
     <a className="si-skip-access" href="#about">Skip the animated story</a>
-    <header className="si-header"><a href="#journey" aria-label="Convergence Summit, back to the beginning"><span className={`si-nav-arrival ${showNavWordmark?'is-hidden':''}`} aria-hidden="true">26 November 2026<small>Global Entrepreneurship Week</small></span><img className={showNavWordmark?'si-nav-wordmark is-visible':'si-nav-wordmark'} src={summit.assets.logo} width="1817" height="448" alt="The Convergence Summit 2026"/></a><nav className="si-desktop-nav" aria-label="Summit navigation"><a href="#journey">The experience</a><a href="#voices">The voices</a><a href="#programme">The programme</a><Link to="/">E-Club <ArrowUpRight size={12}/></Link></nav><div className="si-header-actions"><div className={`si-nav-registration is-visible si-nav-action is-register ${hideNavRegistration?'is-suppressed':''}`} inert={hideNavRegistration} aria-hidden={hideNavRegistration}><div className="si-nav-register-label"><Register>Register Now</Register></div></div><button ref={menuButton} className="si-menu-button" aria-label={menu?'Close navigation':'Open navigation'} aria-expanded={menu} aria-controls="si-mobile-menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>{menu&&<nav id="si-mobile-menu" className="si-mobile-menu" aria-label="Mobile summit navigation" onClick={()=>setMenu(false)}><a href="#journey">The experience</a><a href="#voices">The voices</a><a href="#programme">The programme</a><Link to="/">Back to E-Club</Link></nav>}</header>
+    <header className="si-header"><a href="#journey" aria-label="Convergence Summit, back to the beginning"><span className={`si-nav-arrival ${showNavWordmark?'is-hidden':''}`} aria-hidden="true">26 November 2026<small>Global Entrepreneurship Week</small></span><img className={showNavWordmark?'si-nav-wordmark is-visible':'si-nav-wordmark'} src={summit.assets.logo} width="1817" height="448" alt="The Convergence Summit 2026"/></a><nav className="si-desktop-nav" aria-label="Summit navigation"><a href="#journey">The experience</a><a href="#voices">The voices</a><a href="#programme">The programme</a><a href="#digital-magazine">Magazine</a><Link to="/">E-Club <ArrowUpRight size={12}/></Link></nav><div className="si-header-actions"><button ref={menuButton} className="si-menu-button" aria-label={menu?'Close navigation':'Open navigation'} aria-expanded={menu} aria-controls="si-mobile-menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div>{menu&&<nav id="si-mobile-menu" className="si-mobile-menu" aria-label="Mobile summit navigation" onClick={()=>setMenu(false)}><a href="#journey">The experience</a><a href="#voices">The voices</a><a href="#programme">The programme</a><a href="#digital-magazine">Magazine</a><Link to="/">Back to E-Club</Link></nav>}</header>
     <main><Journey onArrivalExit={setShowNavWordmark}/>
-      <section id="about" className="si-about si-wrap" aria-labelledby="about-heading"><p className="si-eyebrow">The reason we come together</p><div className="si-about-grid"><h2 id="about-heading">Different perspectives.<br/><em>Shared possibilities.</em></h2><div><p className="si-body-large">{summit.copy.purpose}</p><p>The Convergence Summit 2026 is an entrepreneurship summit organised by the Entrepreneurship Club of APIIT for Global Entrepreneurship Week. {summit.copy.introduction}</p><p className="si-event-distinction">Explore the panel discussion and Q&amp;A, Innovator’s Digest Volume 4 launch, networking and The Boardroom business simulation. <Link to="/sandbox/">Sandbox 3.0</Link> is our separate inter-school business pitching competition for school students, with its own registration form.</p><div className="si-organiser-brand"><span className="si-eyebrow">Meet the organisers</span><Link to="/" aria-label="Meet the Entrepreneurship Club of APIIT"><img src={summit.assets.eclub} width="782" height="224" alt="Entrepreneurship Club of APIIT"/></Link><p>Bringing university communities and industry together.</p></div></div></div><div className="si-audiences">{summit.audiences.map((a,i)=><div key={a.title}><span>0{i+1}</span><h3>{a.title}</h3><p>{a.description}</p></div>)}</div></section>
+      <section id="about" className="si-about si-wrap" aria-labelledby="about-heading"><p className="si-eyebrow">The reason we come together</p><div className="si-about-grid"><h2 id="about-heading">Different perspectives.<br/><em>Shared possibilities.</em></h2><div><p className="si-body-large">{summit.copy.purpose}</p><p>The Convergence Summit 2026 is an entrepreneurship summit organised by the Entrepreneurship Club of APIIT for Global Entrepreneurship Week. {summit.copy.introduction}</p><p className="si-event-distinction">Explore the panel discussion and Q&amp;A, Innovator’s Digest Volume 4 launch, networking and The Boardroom business simulation. <Link to="/sandbox/">Sandbox 3.0</Link> is our separate inter-school business pitching competition for school students.</p><div className="si-organiser-brand"><span className="si-eyebrow">Meet the organisers</span><Link to="/" aria-label="Meet the Entrepreneurship Club of APIIT"><img src={summit.assets.eclub} width="782" height="224" alt="Entrepreneurship Club of APIIT"/></Link><p>Bringing university communities and industry together.</p></div></div></div><div className="si-audiences">{summit.audiences.map((a,i)=><div key={a.title}><span>0{i+1}</span><h3>{a.title}</h3><p>{a.description}</p></div>)}</div></section>
       <Speakers/>
       <Programme/><MagazineAccess/>
-      <section id="registration" className="si-registration si-wrap" aria-labelledby="registration-heading"><div className="si-registration-top"><p className="si-eyebrow">An invitation to what’s next</p><span>26.11.2026</span></div><h2 id="registration-heading">Bring your curiosity.<br/><em>Find your convergence.</em></h2><div className="si-registration-bottom"><div><p>{summitDate.full} · 9:30 am onwards</p><p>{summit.venue}</p>{summit.venueDetails.address&&<p>{summit.venueDetails.address}</p>}{summit.venueDetails.mapsUrl&&<a className="si-inline-link" href={summit.venueDetails.mapsUrl} target="_blank" rel="noopener noreferrer">View location <ArrowUpRight size={14}/></a>}<p className="si-registration-status" role="status">{getRegistrationUrl()?'Registration is open. Reserve your place using the official Microsoft form.':'Registration link coming soon. Save the date and check back for the official form.'}</p></div><div className="si-registration-actions">{getRegistrationUrl()&&<Register>Register Now</Register>}<button className="si-button si-button-outline" onClick={downloadCalendar}>Save the date <CalendarDays size={17}/></button></div></div></section>
+      <section id="registration" className="si-registration si-wrap" aria-labelledby="registration-heading"><div className="si-registration-top"><p className="si-eyebrow">Summit Concluded</p><span>26.11.2026</span></div><h2 id="registration-heading">Thank you for<br/><em>being part of convergence.</em></h2><div className="si-registration-bottom"><div><p>{summitDate.full} · Concluded</p><p>{summit.venue}</p>{summit.venueDetails.address&&<p>{summit.venueDetails.address}</p>}<p className="si-registration-status" role="status">The Convergence Summit 2026 has concluded. Explore Innovator’s Digest Volume 4 above or visit APIIT E-Club for upcoming initiatives.</p></div><div className="si-registration-actions"><a className="si-button" href="#digital-magazine">Read Innovator’s Digest<ArrowUpRight size={17}/></a><Link className="si-button si-button-outline" to="/">Visit E-Club <ArrowUpRight size={17}/></Link></div></div></section>
     </main>
     <footer className="si-footer si-wrap">
       <div className="si-footer-top"><div className="si-footer-event"><img src={summit.assets.logo} width="1817" height="448" alt="The Convergence Summit 2026"/><p>Where Ideas Inspire Action.</p><span>26 November 2026 · {summit.venue}</span></div><div className="si-footer-brands"><p className="si-eyebrow">An Entrepreneurship Week experience</p><BrandMarks/></div></div>
-      <div className="si-footer-bottom"><p>© {summitDate.year} Entrepreneurship Club of APIIT</p><nav aria-label="Footer summit navigation"><a href="#programme">The programme</a><a href="#digital-magazine">Digital magazine</a><a href="#registration">Registration <ArrowUpRight size={12}/></a><Link to="/">Back to E-Club <ArrowUpRight size={12}/></Link></nav><a href="#journey">Back to top <ArrowUpRight size={13}/></a></div>
+      <div className="si-footer-bottom"><p>© {summitDate.year} Entrepreneurship Club of APIIT</p><nav aria-label="Footer summit navigation"><a href="#programme">The programme</a><a href="#digital-magazine">Digital magazine</a><a href="#voices">The voices</a><Link to="/">Back to E-Club <ArrowUpRight size={12}/></Link></nav><a href="#journey">Back to top <ArrowUpRight size={13}/></a></div>
     </footer>
   </div>;
 }
