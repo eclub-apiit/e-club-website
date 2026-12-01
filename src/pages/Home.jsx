@@ -19,20 +19,24 @@ import { EVENTS, eventPreview } from "../data/events";
 import { summit, summitDate, getRegistrationUrl } from "../features/summit/event";
 import { sandbox } from "../data/registrations";
 
-const SANDBOX_DEADLINE = new Date(sandbox.deadline);
+const SANDBOX_MILESTONES = [
+  { heroLabel: "Until Workshop!", target: new Date("2026-12-02T08:30:00+05:30") },
+  { heroLabel: "Until Preliminary Round!", target: new Date("2027-01-07T00:00:00+05:30") },
+  { heroLabel: "Until Semi-Finale!", target: new Date("2027-01-14T00:00:00+05:30") },
+  { heroLabel: "Until Grand Finale and Award Ceremony!", target: new Date("2027-01-26T00:00:00+05:30") },
+];
 
 function SandboxCountdown() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-  const [closed, setClosed] = useState(() => Date.now() >= SANDBOX_DEADLINE.getTime());
+  const [milestone, setMilestone] = useState(() => SANDBOX_MILESTONES.find((m) => m.target.getTime() > Date.now()) ?? null);
 
   useEffect(() => {
     const tick = () => {
-      const diff = SANDBOX_DEADLINE.getTime() - Date.now();
-      if (diff <= 0) {
-        setClosed(true);
-        return;
-      }
-      setClosed(false);
+      const now = Date.now();
+      const active = SANDBOX_MILESTONES.find((m) => m.target.getTime() > now) ?? null;
+      setMilestone(active);
+      if (!active) return;
+      const diff = active.target.getTime() - now;
       setTimeLeft({
         days: Math.floor(diff / 86400000),
         hours: Math.floor((diff / 3600000) % 24),
@@ -45,10 +49,10 @@ function SandboxCountdown() {
     return () => clearInterval(id);
   }, []);
 
-  if (closed) {
+  if (!milestone) {
     return (
       <p className="mt-6 text-lg font-semibold text-[#e0779f]">
-        Registrations are now closed!
+        Sandbox 3.0 has concluded!
       </p>
     );
   }
@@ -61,18 +65,24 @@ function SandboxCountdown() {
   ];
 
   return (
-    <div className="mt-6 flex items-start gap-2 sm:gap-4">
-      {units.map((unit, i) => (
-        <div key={unit.label} className="flex items-start gap-2 sm:gap-4">
-          {i > 0 && <span className="font-coolvetica text-2xl leading-none sm:text-3xl text-slate-500">:</span>}
-          <div className="flex flex-col items-center">
-            <span className="font-coolvetica text-2xl leading-none sm:text-3xl text-white tabular-nums">
-              {String(unit.value).padStart(2, "0")}
-            </span>
-            <span className="mt-2 text-[10px] uppercase tracking-widest text-slate-400">{unit.label}</span>
+    <div className="mt-6">
+      <div className="flex items-start gap-2 sm:gap-4">
+        {units.map((unit, i) => (
+          <div key={unit.label} className="flex items-start gap-2 sm:gap-4">
+            {i > 0 && <span className="font-coolvetica text-2xl leading-none sm:text-3xl text-slate-500">:</span>}
+            <div className="flex flex-col items-center">
+              <span className="font-coolvetica text-2xl leading-none sm:text-3xl text-white tabular-nums">
+                {String(unit.value).padStart(2, "0")}
+              </span>
+              <span className="mt-2 text-[10px] uppercase tracking-widest text-slate-400">{unit.label}</span>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+      <p className="mt-4 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.2em] text-slate-300">
+        <span className="h-px w-5 bg-[#e0779f]" aria-hidden="true" />
+        <span>{milestone.heroLabel}</span>
+      </p>
     </div>
   );
 }
@@ -509,10 +519,7 @@ export default function Home() {
 
             <Reveal direction="up" delay={0.34}>
               <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Button as="a" href={sandbox.registrationUrl} target="_blank" rel="noopener noreferrer" variant="sandbox" size="lg">
-                  Register for Sandbox
-                </Button>
-                <Button as={Link} to={sandbox.route} variant="secondary" size="lg">
+                <Button as={Link} to={sandbox.route} variant="sandbox" size="lg">
                   Explore Sandbox
                 </Button>
               </div>

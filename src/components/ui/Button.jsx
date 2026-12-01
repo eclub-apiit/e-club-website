@@ -16,7 +16,7 @@ const variantClasses = {
   teal: "bg-teal text-white shadow-[0_10px_30px_-8px_rgba(21,123,116,0.55)] hover:bg-dark-green",
   ghost: "bg-transparent text-teal-dark hover:text-dark-green",
   sandbox:
-    "bg-gradient-to-r from-[#7C3AED] to-[#a64d79] text-white shadow-[0_10px_30px_-8px_rgba(124,58,237,0.55)] hover:from-[#6d28d9] hover:to-[#8f3d66]",
+    "bg-gradient-to-r from-[#5b264b] to-[#7A3D68] text-white border border-[#A87196]/40 shadow-[0_10px_30px_-8px_rgba(122,61,104,0.55)] hover:from-[#4a1e3d] hover:to-[#693258]",
 };
 
 const sizeClasses = {
