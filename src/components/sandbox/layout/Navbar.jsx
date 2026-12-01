@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ChevronUp } from 'lucide-react';
-import { useHeroCta } from '../ui/HeroCtaContext';
 
 const LINKS = [
   { to: '/sandbox', label: 'Home' },
@@ -9,17 +8,8 @@ const LINKS = [
   { to: '/sandbox/contact', label: 'Contact Us' },
 ]
 
-// Solid, fully-opaque violet pill — reuse your existing Register button classes here
-// if you already have one; the important part is that it never goes translucent.
-const REGISTER_CLASSES =
-  'inline-flex items-center gap-1.5 rounded-full bg-[#a64d79] px-4 py-2 text-sm ' +
-  'font-medium text-white shadow-[0_0_20px_-4px_rgba(166,77,121,0.6)] ' +
-  'hover:bg-[#8f3f66] transition-colors'
-
-export default function Navbar({ showNavCta: showNavCtaProp }) {
-  const ctx = useHeroCta();
+export default function Navbar() {
   const { pathname } = useLocation();
-  const showNavCta = showNavCtaProp ?? (pathname !== '/sandbox' || !ctx.heroCtaVisible);
   const [menuOpen, setMenuOpen] = useState(false);
   const mobileRef = useRef(null)
 
@@ -207,34 +197,6 @@ export default function Navbar({ showNavCta: showNavCtaProp }) {
             );
           })}
         </ul>
-
-        {/* Register slot */}
-        <div
-          aria-hidden={!showNavCta}
-          className={
-            'flex items-center overflow-visible transition-all duration-500 ' +
-            'ease-[cubic-bezier(0.34,1.56,0.64,1)] ' +
-            (showNavCta ? 'ml-2 w-[148px]' : 'ml-0 w-0') +
-            ' motion-reduce:transition-none'
-          }
-        >
-          <a
-            href="https://forms.gle/aA7xeVSHBGGSuhs87"
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={showNavCta ? 0 : -1}
-            className={
-              REGISTER_CLASSES +
-              ' whitespace-nowrap transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ' +
-              (showNavCta
-                ? 'translate-x-0 scale-100 opacity-100 pointer-events-auto'
-                : 'translate-x-8 scale-90 opacity-0 pointer-events-none') +
-              ' motion-reduce:translate-x-0 motion-reduce:scale-100 motion-reduce:transition-opacity'
-            }
-          >
-            Register Now
-          </a>
-        </div>
       </nav>
 
       {/* ---------------- MOBILE: three-zone bar ---------------- */}
@@ -405,18 +367,6 @@ export default function Navbar({ showNavCta: showNavCtaProp }) {
                 </li>
               );
             })}
-
-            <li className="mt-2 px-1 pb-1">
-              <a
-                href="https://forms.gle/aA7xeVSHBGGSuhs87"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMenuOpen(false)}
-                className={REGISTER_CLASSES + ' w-full justify-center py-3'}
-              >
-                Register Now
-              </a>
-            </li>
           </ul>
         </div>
       </div>
