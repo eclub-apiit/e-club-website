@@ -55,6 +55,7 @@ export const TEAM = [
   { name: 'Thahnees Tariq', role: 'Logistics Team', category: 'logistics', image: '/sandbox/assets/Thahnees-thaeiq.webp', linkedin: 'https://www.linkedin.com/in/thahnees-tariq-04072124b', education: 'BSc (Hons) International Business Management' },
   { name: 'Nithispranav', role: 'Logistics Team', category: 'logistics', image: '/sandbox/assets/Pranav.webp', linkedin: 'https://www.linkedin.com/in/nithis-pranav-periyannen-a97990335', education: 'BSc (Hons) International Business Management', objectPosition: '50% 0%' },
   { name: 'Rakkshetha Soundararajan', role: 'Logistics Team', category: 'logistics', image: '/sandbox/assets/Raksheta-.webp', linkedin: 'https://www.linkedin.com/in/rakkshetha-undefined-160347393', education: 'BSc (Hons) Business Management', objectPosition: '50% 0%' },
+  { name: 'Thenujana', role: 'Logistics Team', category: 'logistics', image: '/sandbox/assets/Thenujana.webp', linkedin: '', objectPosition: '50% 0%' },
 ]
 
 // ---------------------------------------------------------------------------

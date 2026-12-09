@@ -7,6 +7,9 @@ const SPONSORS_DATA = {
   'Printing Partner': [
     { name: 'Methuli Premium', img: '/sandbox/assets/methuli-logo.png' },
   ],
+  'Workshop Photography Partner': [
+    { name: 'The Catalyst', img: '/sandbox/assets/catalyst-logo.png' },
+  ],
   'E-Logo Sponsors': [
     { name: 'ACCA', img: '/sandbox/assets/acca-logo.png' },
     { name: 'Keells', img: '/sandbox/assets/keells-logo.png' },
